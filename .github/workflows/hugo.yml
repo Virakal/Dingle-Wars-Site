@@ -6,6 +6,10 @@ on:
   push:
     branches: [master]
 
+  # Runs the visual tests on pull requests; build and deploy only run on pushes
+  pull_request:
+    branches: [master]
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -15,38 +19,25 @@ permissions:
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 # Default to bash
 defaults:
   run:
     shell: bash
 
 jobs:
-  # Visual tests job: the site is only built and deployed if these pass
+  # Visual tests run on pull requests and pushes; the site is only built and deployed if they pass
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          submodules: recursive
-      - uses: jdx/mise-action@v5
-        with:
-          install: true
-          cache: true
-      - name: Install Node.js dependencies
-        run: npx --yes yarn@1.22.22 install --frozen-lockfile
-      - name: Visual tests
-        run: npx --yes yarn@1.22.22 test:visual
+    uses: ./.github/workflows/visual-tests.yml
 
   # Build job
   build:
     needs: test
+    if: github.event_name != 'pull_request'
+    # One production deployment at a time, skipping runs queued between the run in-progress and latest queued.
+    # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -86,6 +77,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    if: github.event_name != 'pull_request'
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
