@@ -1,0 +1,32 @@
+services:
+  playwright:
+    # Browser for the visual tests, so screenshots render the same on every machine. It has no authentication, so it
+    # is only published on localhost. Keep the image tag and @playwright/test in package.json on the same version. The
+    # image has the browsers but not the playwright package, so the command installs the version the image was built
+    # for (read from the image's own .docker-info file) and starts its server.
+    profiles: [visual-tests]
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    init: true
+    ipc: host
+    user: pwuser
+    working_dir: /home/pwuser
+    command:
+      - /bin/sh
+      - -c
+      - >-
+        npx -y playwright@$$(node -p
+        "JSON.parse(require('fs').readFileSync('/ms-playwright/.docker-info','utf8')).driverVersion")
+        run-server --port 3000 --host 0.0.0.0
+    ports:
+      - "127.0.0.1:${VISUAL_TESTS_BROWSER_PORT:-3100}:3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "require('net').connect(3000, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 30
