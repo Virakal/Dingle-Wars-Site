@@ -27,8 +27,26 @@ defaults:
     shell: bash
 
 jobs:
+  # Visual tests job: the site is only built and deployed if these pass
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: jdx/mise-action@v5
+        with:
+          install: true
+          cache: true
+      - name: Install Node.js dependencies
+        run: npx --yes yarn@1.22.22 install --frozen-lockfile
+      - name: Visual tests
+        run: npx --yes yarn@1.22.22 test:visual
+
   # Build job
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
