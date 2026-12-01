@@ -9,6 +9,11 @@
     "build": "hugo build",
     "parse": "python parse_content.py",
     "serve": "hugo serve",
-    "serve:full": "yarn serve --disableFastRender"
+    "serve:full": "yarn serve --disableFastRender",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
   }
 }
