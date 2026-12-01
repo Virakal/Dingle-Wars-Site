@@ -1,0 +1,56 @@
+:root[data-theme="dark"] {
+    --gray-100: #0a0808;
+    --gray-200: #3d3336;
+    --gray-500: #564444;
+
+    --color-link: #ac856c;
+    --color-visited-link: #ac856c;
+
+    --body-background: #100f14;
+    --body-font-color: #bbc9db;
+
+    --color-accent-note: #bbc9db;
+    --color-accent-warning: #ac856c;
+    --color-accent-caution: #f66;
+
+    --icon-filter: brightness(0) invert(0.7);
+}
+
+.desktop-header {
+    font-weight: 400;
+    line-height: 1;
+    font-size: 2rem;
+    margin: 1rem 0;
+
+    @media screen and (max-width: 896px) {
+        display: none;
+    }
+}
+
+nav.dingle-breadcrumbs {
+    ul {
+        padding-left: 1rem;
+    }
+
+    li {
+        display: inline-block;
+        list-style: none;
+
+        &:first-of-type {
+            display: none;
+        }
+
+        &:not(:last-of-type)::after {
+            content: " /";
+            padding-right: .3rem;
+        }
+    }
+}
+
+.book-menu-content {
+    border-right: 1px solid #201c1e;
+}
+
+.book-toc-content {
+    border-left: 1px solid #201c1e;
+}
