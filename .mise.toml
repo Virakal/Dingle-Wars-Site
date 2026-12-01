@@ -1,3 +1,4 @@
 [tools]
 node = { version = "26", postinstall = "npm install -g corepack" }
 hugo-extended = "0.171.0"
+"aqua:sass/dart-sass" = "1.108.2"
