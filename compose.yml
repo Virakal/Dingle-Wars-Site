@@ -5,7 +5,7 @@ services:
     # image has the browsers but not the playwright package, so the command installs the version the image was built
     # for (read from the image's own .docker-info file) and starts its server.
     profiles: [visual-tests]
-    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
     init: true
     ipc: host
     user: pwuser
