@@ -32,7 +32,6 @@ Add it to the `pages` list in `tests/visual/pages.spec.ts`, then run `yarn test:
 
 ## Notes
 
-- The site has no login and no database, and its content is fictional, so nothing is masked by default. `expectPageScreenshot` still masks mail links, avatars, iframes and anything with a `data-visual-mask` attribute.
 - Requests to anything other than `localhost` are blocked, so maps, analytics and web fonts can't change a baseline.
 - Full-page screenshots don't capture the sidebar past the first screen on desktop and tablet, because the theme scrolls it inside a fixed-height box.
 - The `@playwright/test` version in `package.json` must match the image tag in `compose.yml`.
