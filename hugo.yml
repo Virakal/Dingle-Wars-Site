@@ -1,5 +1,5 @@
 baseURL: https://dinglewars.virakal.com
-languageCode: en-gb
+locale: en-gb
 title: Dingle Wars Notes
 theme: hugo-book
 
