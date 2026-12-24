@@ -5,6 +5,7 @@
   "repository": "https://github.com/Virakal/Dingle-Wars-Site.git",
   "author": "Jon Goodger <jonno.is@gmail.com>",
   "license": "MIT",
+  "packageManager": "yarn@1.22.22",
   "scripts": {
     "build": "hugo build",
     "parse": "python parse_content.py",
