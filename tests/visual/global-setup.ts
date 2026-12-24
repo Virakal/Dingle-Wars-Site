@@ -17,7 +17,7 @@ async function startSite() {
 	const hugo = spawn(
 		'hugo',
 		['server', '--bind', '127.0.0.1', '--port', sitePort, '--baseURL', siteUrl, '--disableLiveReload'],
-		{ stdio: 'ignore' },
+		{ stdio: ['ignore', 'ignore', 'inherit'] },
 	);
 
 	for (let attempt = 0; attempt < 60; attempt++) {
